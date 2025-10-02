@@ -1,0 +1,64 @@
+<ion-app>
+<ion-split-pane contentId="main-content">
+  <ion-menu contentId="main-content" menuId="first" type="overlay">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title class="menu-title">
+          <ion-icon name="water" slot="start"></ion-icon>
+          AquaPure
+        </ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <div class="user-section">
+        <ion-avatar class="user-avatar">
+          <ion-icon name="person-circle" size="large"></ion-icon>
+        </ion-avatar>
+        <div class="user-info">
+          <h3>Welcome!</h3>
+          <p>Hydrate your life</p>
+        </div>
+      </div>
+
+      <ion-list lines="none" class="menu-list">
+        <ion-list-header>Navigation</ion-list-header>
+        <ion-menu-toggle auto-hide="false" *ngFor="let p of appPages">
+          <ion-item 
+            [routerLink]="p.url" 
+            routerDirection="root"
+            [class.active]="p.isActive"
+            (click)="setActive(p)"
+            detail="false"
+            button>
+            <ion-icon slot="start" [name]="p.icon" [color]="p.isActive ? 'primary' : 'medium'"></ion-icon>
+            <ion-label>{{ p.title }}</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+
+      <ion-list lines="none" class="menu-list">
+        <ion-list-header>Information</ion-list-header>
+        <ion-menu-toggle auto-hide="false" *ngFor="let p of infoPages">
+          <ion-item 
+            [routerLink]="p.url" 
+            routerDirection="root"
+            [class.active]="p.isActive"
+            (click)="setActive(p)"
+            detail="false"
+            button>
+            <ion-icon slot="start" [name]="p.icon" [color]="p.isActive ? 'primary' : 'medium'"></ion-icon>
+            <ion-label>{{ p.title }}</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+
+      <div class="app-version">
+        <p>AquaPure v1.0.0</p>
+      </div>
+    </ion-content>
+  </ion-menu>
+
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+</ion-split-pane>
+</ion-app>

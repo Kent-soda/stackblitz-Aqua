@@ -1,0 +1,89 @@
+<ion-header [translucent]="true">
+<ion-toolbar color="primary">
+  <ion-buttons slot="start">
+    <ion-menu-button></ion-menu-button>
+  </ion-buttons>
+  <ion-title>
+    <ion-icon name="water" slot="start"></ion-icon>
+    AquaPure
+  </ion-title>
+  <ion-buttons slot="end">
+    <ion-button [routerLink]="['/cart']">
+      <ion-icon name="cart"></ion-icon>
+      <ion-badge *ngIf="productService.getCartItemCount() > 0" color="danger">
+        {{productService.getCartItemCount()}}
+      </ion-badge>
+    </ion-button>
+  </ion-buttons>
+</ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+<div class="hero-section">
+  <div class="hero-content">
+    <h1>Pure Hydration, Delivered</h1>
+    <p>Discover our premium collection of bottled waters</p>
+    <ion-button [routerLink]="['/products']" size="large" color="light">
+      Shop Now
+    </ion-button>
+  </div>
+</div>
+
+<ion-list>
+  <ion-list-header>
+    <ion-label>Featured Products</ion-label>
+  </ion-list-header>
+  
+  <ion-item *ngFor="let product of featuredProducts" [routerLink]="['/products', product.id]">
+    <ion-thumbnail slot="start">
+      <ion-icon name="water" size="large"></ion-icon>
+    </ion-thumbnail>
+    <ion-label>
+      <h2>{{product.name}}</h2>
+      <p>{{product.description}}</p>
+      <p><strong>${{product.price}}</strong></p>
+    </ion-label>
+    <ion-badge *ngIf="!product.inStock" color="warning" slot="end">
+      Out of Stock
+    </ion-badge>
+  </ion-item>
+</ion-list>
+
+<ion-grid class="features-section">
+  <ion-row>
+    <ion-col size="12" size-md="4">
+      <ion-card>
+        <ion-card-header>
+          <ion-icon name="leaf" color="primary"></ion-icon>
+          <ion-card-title>Eco-Friendly</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          Our bottles are 100% recyclable and we use sustainable practices.
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+    <ion-col size="12" size-md="4">
+      <ion-card>
+        <ion-card-header>
+          <ion-icon name="flash" color="primary"></ion-icon>
+          <ion-card-title>Fast Delivery</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          Get your water delivered within 24 hours in most areas.
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+    <ion-col size="12" size-md="4">
+      <ion-card>
+        <ion-card-header>
+          <ion-icon name="heart" color="primary"></ion-icon>
+          <ion-card-title>Pure Quality</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          Rigorously tested to ensure the highest quality standards.
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+</ion-grid>
+</ion-content>
